@@ -1,25 +1,19 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
 
-function App() {
+function Installer() {
+  const [status, setStatus] = useState("Click install to begin...");
+  const handleInstall = async () => {
+    setStatus("Installing...");
+    const result = await window.electron.invoke('install');
+    setStatus(result);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <button onClick={handleInstall}>🚀 Install Ollama + Docker</button>
+      <pre style={{ whiteSpace: 'pre-wrap', background: '#eee', padding: '1rem' }}>{status}</pre>
     </div>
   );
 }
 
-export default App;
+export default Installer;
